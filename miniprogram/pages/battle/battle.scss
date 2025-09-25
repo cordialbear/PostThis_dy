@@ -1,0 +1,45 @@
+
+.container {
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+canvas {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.action-buttons {
+  // display: flex;
+  justify-content: space-around;
+  // margin-top: 20px;
+  position: fixed;
+  bottom: 0;
+  left: 20%;
+  right: 0;
+  width: 60%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.action-btn, .save-btn {
+  width: 50px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #07C160;
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn {
+  background-color: #1989fa;
+}
+
+.save-btn {
+  background-color: #07C160;
+}

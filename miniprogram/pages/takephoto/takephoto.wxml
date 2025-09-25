@@ -1,0 +1,49 @@
+
+<navigation-bar title="拍照" showBack="{{true}}"></navigation-bar>
+  <view class="top-toolbar">
+    <button class="reverse-btn" bindtap="reverse" style="width: 10px; height: 30px;">↔️</button>
+    <button class="toolbar-btn" bindtap="toggleChallengeList" style="width: 10px; height: 30px;">来战</button>
+
+    <button class="toolbar-btn" bindtap="togglePosePanel" style="width: 10px; height: 30px;">姿势</button>
+  </view>
+  <view class="challenge-list" wx:if="{{showChallengeList}}">
+    <view class="challenge-item" wx:for="{{challenges}}" wx:key="index">
+      <image class="challenge-thumbnail" src="{{item.thumbnail}}"></image>
+      <text class="challenge-count">{{item.count}}</text>
+    </view>
+  </view>
+  <view class="pose-panel {{showPosePanel ? 'show' : ''}}">
+    <scroll-view class="pose-categories" scroll-x>
+      <view class="pose-category collapse-btn" bindtap="togglePosePanel">
+       《
+      </view>
+      <block wx:for="{{poseTypes}}" wx:key="id">
+        <view 
+          class="pose-category {{index === selectedPoseType ? 'active' : ''}}" 
+          bindtap="selectPoseType" 
+          data-index="{{index}}"
+        >
+          {{item.name}}
+        </view>
+      </block>
+    </scroll-view>
+
+    <scroll-view class="pose-list" scroll-x>
+      <block wx:for="{{poseTypes[selectedPoseType].poses}}" wx:key="id">
+        <image class="pose-image" src="{{item.image}}" mode="aspectFit" />
+      </block>
+    </scroll-view>
+  </view>
+  <camera device-position="front" flash="off" bindtap="onCameraTap" style="transform: scaleX({{isReversed ? -1 : 1}});"></camera>
+
+  <view class="{{redSquareClass}}" direction="all" 
+        style="position: absolute; left: {{x}}px; top: {{y}}px; width: {{width}}px; height: {{height}}px;"
+        bindlongpress="onLongPress" 
+        bindtouchmove="onTouchMove"
+        bindtouchend="onTouchEnd"
+        bindtap="onDoubleClick">
+    <image src="/assets/{{cover}}" mode="aspectFill" style="width: 100%; height: 100%;"></image>
+  </view>
+  <view class="control-btns">
+    <button class="take-photo-btn" bindtap="takePhoto" style="width: 50px; height: 50px;"></button>
+  </view>

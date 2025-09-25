@@ -1,0 +1,18 @@
+
+<navigation-bar title="对战" showBack="{{true}}"></navigation-bar>
+
+<view class="container">
+  <canvas 
+    canvas-id="battleCanvas"
+    disable-scroll="true"
+    bindtouchstart="handleTouchStart"
+    bindtouchmove="handleTouchMove"
+    bindtouchend="handleTouchEnd"
+    style="width: 100%; height: 600px; background: #f8f8f8;"
+  ></canvas>
+  <view class="action-buttons">
+    <button class="action-btn" bindtap="undoDrawing">回退</button>
+    <button class="action-btn" bindtap="clearDrawing">清除</button>
+    <button class="save-btn" bindtap="saveDrawing">保存</button>
+  </view>
+</view>

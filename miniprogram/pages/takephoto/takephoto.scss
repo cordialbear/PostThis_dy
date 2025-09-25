@@ -1,0 +1,160 @@
+.content {
+  position: absolute;
+  width: 100%;
+  flex-direction: column;
+}
+
+.container {
+  position: absolute;
+  width: 100%;
+}
+
+.top-toolbar {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  background-color: #00000000;
+  z-index: 2;
+}
+
+.bottom-toolbar {
+  height: 4vh;
+  display: flex;
+  align-items: center;
+  background-color: #000000FF;
+  z-index: 2;
+}
+
+camera {
+  position: relative;
+  width: 100%;
+  height: 80vh;
+  object-fit: cover;
+  flex-grow: 1;
+}
+
+.red-square {
+  position: absolute;
+  background-color: red;
+  opacity: 0.4;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.red-square.active {
+  position: absolute;
+  opacity: 0.5;
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.red-square.resize-mode {
+  border: 2px solid yellow;
+  box-shadow: 0 0 10px yellow;
+}
+
+.take-photo-btn, .reverse-btn {
+  position: absolute;
+  background-color: #07C160;
+  border-radius: 50%;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.reverse-btn {
+  background-color: #00000000;
+  margin-bottom: 20px;
+}
+
+.control-btns {
+  position: fixed;
+  bottom: 0;
+  left: 30%;
+  right: 0;
+  width: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.challenge-list {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 120px;
+  background-color: white;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+  padding: 10px;
+}
+
+.challenge-item {
+  display: absoulte;
+  align-items: center;
+  margin-bottom: 1px;
+  padding: 5px;
+  border-bottom: 1px solid #eee;
+}
+
+.challenge-thumbnail {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+.challenge-count {
+  font-size: 16px;
+  color: #333;
+}
+
+.pose-panel {
+  display: absoulte;
+  position: fixed;
+  top: 20px; /* 调整为top-toolbar的高度20px */
+  left: -100%;
+  width: 100%;
+  height: 20%; /* 动态计算高度 */
+  background: white;
+  transition: left 0.3s ease;
+  z-index: 99;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  
+  &.show {
+    left: 0;
+  }
+
+  .pose-categories {
+    white-space: nowrap;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+
+    .pose-category {
+      display: inline-block;
+      padding: 5px 15px;
+      margin-right: 10px;
+      border-radius: 15px;
+      background: #f5f5f5;
+
+      &.active {
+        background: #07c160;
+        color: white;
+      }
+    }
+  }
+
+  .pose-list {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px;
+
+    .pose-image {
+      width: 100px;
+      height: 150px;
+      margin: 5px;
+      border-radius: 5px;
+      object-fit: cover;
+    }
+  }
+}
